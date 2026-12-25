@@ -1,0 +1,75 @@
+partdown 3
+part "Platform" {
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "ASA" (density: 1070 kg/m3)
+
+  // To make a smaller scale from it, change this one size. The rest follows.
+  param size = 236 mm in 150..250 mm "Platform, width and length"
+  // rough: from sellers' pages, and makers differ. Print the fit gauge first.
+  param cell = 34 mm in 32..36 mm "Load cell, width and length"
+  param cell_h = 8 mm in 6..10 mm "Load cell, height with its bump"
+  param play = 0.6 mm in 0.2..1.5 mm "Play around the load cell"
+  param skin = 4 mm in 2.4..6 mm "Thickness of the top"
+  param rib_t = 4 mm in 2..6 mm "Thickness of the ribs"
+  // why: the ribs' height is what keeps it from bending. A strength check failed at 9 mm.
+  param above = 15 mm in 11..25 mm "Height above the load cells"
+  let half = size / 2
+  let pad = cell + 16 mm
+  param inner = 14 mm in 6..20 mm "Wall between load cell and ribs"
+  // Middle of each load cell, from the platform's middle
+  let c = half - pad / 2
+  let foot_h = 5 mm
+  let under = 2.5 mm
+  let seat_z = foot_h + cell_h
+  let top_z = seat_z + above
+  let skin_z = top_z - skin
+  let block_in = c - cell / 2 - inner
+  let in_x = block_in + rib_t / 2
+  let box_x = 25 mm
+
+  // Closed top, so that drips run off outside the load cells. It lies on the print bed.
+  sketch top_plan on xy(skin_z) { outline = rect(size, size, corner: 18 mm) }
+  top_skin = extrude(top_plan, skin)
+  // Skirt, corner blocks for the load cells, and ribs that carry the can between them
+  sketch frame_plan on xy(under) {
+    whole = rect(size, size, corner: 18 mm)
+    skirt = whole - offset(whole, -rib_t)
+    block = rect(half - block_in, half - block_in, center: [(half + block_in) / 2, (half + block_in) / 2])
+    blocks = spin(block, count: 4) & whole
+    rib_a = rect(size - 4 mm, rib_t, center: [0, in_x])
+    rib_b = rect(size - 4 mm, rib_t, center: [0, box_x])
+    ribs = spin(rib_a + rib_b, count: 4) & whole
+    outline = skirt + blocks + ribs
+  }
+  frame_walls = extrude(frame_plan, skin_z - under)
+  soft_edge = chamfer(edges(top_skin.top, top_skin.sides), 1.2 mm)
+
+  // Pocket for each load cell
+  sketch pocket_plan on xy(seat_z + 2.5 mm) { pocket = spin(rect(cell + play, cell + play, center: [c, c], corner: 1 mm), count: 4) }
+  pockets = cut(pocket_plan, depth: seat_z + 2.5 mm)
+  // why: a sharp corner here was where a strength check found it to fail first
+  pocket_round = fillet(edges(pockets, concave), 2 mm)
+  // Raised frame that the rim of the cell rests on, so that its middle is free to bend
+  sketch ledge_plan on xy(seat_z) { ledge = spin(rect(cell - 3.6 mm, cell - 3.6 mm, center: [c, c], corner: 1 mm) - rect(cell - 10 mm, cell - 10 mm, center: [c, c], corner: 1 mm), count: 4) }
+  ledges = extrude(ledge_plan, 2.6 mm)
+
+  // Windows for each cell's three wires on their way to the middle, and for the cable to the back.
+  // why: half way up, because notches in the ribs' lower edges made it far weaker
+  sketch windows_plan on xy(16.5 mm) {
+    wires = spin(stroke([[c - 10 mm, c - 10 mm], [10 mm, 10 mm]], width: 6 mm), count: 4)
+    cable = rect(6.4 mm, half + 5 mm, center: [0, (half + 5 mm) / 2])
+    outline = wires + cable
+  }
+  windows = cut(windows_plan, depth: 7 mm)
+
+  // Pilot holes for the screws of the corner stops
+  stop_pilots = hole(top_skin.top, at: mirrored([[half - 7 mm, half - 24 mm], [half - 24 mm, half - 7 mm]], across: both), d: 2.1 mm, depth: 7 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame stop_seats = spin(place(origin: [0, 0, top_z], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+  frame cell_seats = spin(place(origin: [c, c, seat_z], z: [0, 0, -1], x: [1, 0, 0]), count: 4, about: z)
+  frame floor_spots = spin(place(origin: [c, c, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 4, about: z)
+  frame print_bed = place(top_skin.top, at: [0, 0])
+}

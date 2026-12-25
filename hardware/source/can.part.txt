@@ -1,0 +1,14 @@
+partdown 3
+part "Water can, 20 litres" {
+  use platform = part("platform.part")
+  bought
+  mass 20.7 kg
+  color "#6db3dc"
+  // rough: outline only, to show the scale in use
+  let z0 = platform.top_z
+  sketch side on xz {
+    half = path([0, z0 + 4 mm], line([112 mm, z0 + 4 mm]), line([116 mm, z0]), line([124 mm, z0]), arc([136 mm, z0 + 14 mm], radius: 14 mm, way: ccw), line([136 mm, z0 + 92 mm]), line([131 mm, z0 + 97 mm]), line([131 mm, z0 + 107 mm]), line([136 mm, z0 + 112 mm]), line([136 mm, z0 + 190 mm]), line([131 mm, z0 + 195 mm]), line([131 mm, z0 + 205 mm]), line([136 mm, z0 + 210 mm]), line([136 mm, z0 + 300 mm]), arc([32 mm, z0 + 395 mm], through: [105 mm, z0 + 365 mm]), line([27.5 mm, z0 + 405 mm]), line([27.5 mm, z0 + 455 mm]), line([0, z0 + 455 mm]))
+  }
+  body = revolve(side, axis: y)
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

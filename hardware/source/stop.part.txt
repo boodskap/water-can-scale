@@ -1,0 +1,22 @@
+partdown 3
+part "Corner stop" {
+  use platform = part("platform.part")
+  material "PETG"
+  color "#3f8fbf"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA" (density: 1070 kg/m3)
+  // rough: 20 litre cans are about 270 to 275 mm across. Measure yours.
+  param can_d = 274 mm in 150..282 mm "Outside diameter of the can"
+  param height = 12 mm in 6..20 mm "Height above the platform"
+  let half = platform.half
+  // Keeps the can from sliding off. Its inner side follows the can.
+  sketch plan on xy {
+    corner_part = rect(35 mm, 35 mm, center: [half - 17.5 mm - 1.5 mm, half - 17.5 mm - 1.5 mm], corner: [1 mm, 1 mm, 16.5 mm, 1 mm])
+    outline = corner_part - circle(r: can_d / 2 + 2.5 mm)
+  }
+  body = extrude(plan, height)
+  lead_in = chamfer(edges(body.top), 1 mm)
+  screws = hole(body.top, at: [[half - 7 mm, half - 24 mm], [half - 24 mm, half - 7 mm]], d: 2.8 mm, counterbore_d: 5.2 mm, counterbore_depth: height - 5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [half - 15 mm, half - 15 mm])
+}

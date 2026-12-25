@@ -1,0 +1,33 @@
+partdown 3
+assembly "Water can scale" {
+  use platform = part("platform.part")
+  use cells = part("load_cell.part", copies: 4)
+  use feet = part("foot.part", copies: 4)
+  use stops = part("stop.part", copies: 4)
+  joint cells_in = fixed(platform.cell_seats, cells.seat)
+  joint feet_on = fixed(platform.floor_spots, feet.seat)
+  joint stops_on = fixed(platform.stop_seats, stops.seat)
+
+  // On the wall or cupboard side, above any splashes: battery pack, radio and amplifier.
+  use case = part("case.part")
+  use lid = part("lid.part")
+  use pack = part("pack.part")
+  use cover = part("cover.part")
+  use cell = part("cell.part")
+  use charger = part("charger.part")
+  use radio = part("radio.part")
+  use converter = part("converter.part")
+  use button = part("button.part")
+  param lift = 0 deg in 0..60 deg "Tip the battery pack out"
+  param slide = 0 mm in 0..60 mm "Then slide it off the hinge"
+  frame wall = place(origin: [270 mm, 60 mm, 200 mm], z: [0, -1, 0], x: [-1, 0, 0])
+  joint case_at = fixed(wall, case.home, same_way: true)
+  joint lid_on_case = fixed(case.home, lid.home, same_way: true)
+  joint pack_in = fixed(case.home, pack.hinge, same_way: true, offset_a: place(origin: [-39 mm + slide * cos(lift), 0, 8 mm + slide * sin(lift)], z: [sin(0 deg - lift), 0, cos(lift)], x: [cos(lift), 0, sin(lift)]))
+  joint cover_on = fixed(pack.home, cover.home, same_way: true)
+  joint cell_in = fixed(pack.cell_seat, cell.foot)
+  joint charger_in = fixed(pack.board_seat, charger.foot)
+  joint radio_in = fixed(case.home, radio.foot, offset_a: place(origin: [20 mm, 56.2 mm, 2.2 mm], z: [0, 0, 1]))
+  joint converter_in = fixed(case.home, converter.foot, offset_a: place(origin: [-15 mm, 56.2 mm, 2.2 mm], z: [0, 0, 1]))
+  joint button_in = fixed(case.button_seat, button.seat)
+}

@@ -1,0 +1,6 @@
+partdown 3
+assembly "In use" {
+  use scale = assembly("main.asm")
+  use can = part("can.part")
+  joint stands = fixed(scale.platform.home, can.home, same_way: true)
+}
