@@ -49,7 +49,7 @@ The pictures are drawn from the 3D model. Small details on the bought boards are
 
 ## Parts and cost
 
-About **₹2,620** for the electronics and the battery, plus about ₹950 for the printed parts and screws, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. These are prices from Indian shops, seen in December 2026 for the [LPG Scale](https://github.com/boodskap/lpg-scale), which uses the same electronics. The ones marked "est." are our estimates. Check price and stock before you order.
+About **₹2,620** for the electronics and the battery, plus about ₹1,200 for the printed parts and screws, before delivery. The [receiver](https://github.com/boodskap/lora-receiver#parts-and-cost) costs about ₹3,100 and serves many sensors. These are prices from Indian shops, seen in December 2026 for the [LPG Scale](https://github.com/boodskap/lpg-scale), which uses the same electronics. The ones marked "est." are our estimates. Check price and stock before you order.
 
 | Part | Qty | About ₹ |
 |---|---|---|
@@ -61,7 +61,7 @@ About **₹2,620** for the electronics and the battery, plus about ₹950 for th
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 1 | 149 |
 | Push button PBS-110, normally open, 7 mm thread ([FlyRobo](https://www.flyrobo.in/pbs-110-push-button-switch-press-through-green)) | 1 | 29 |
 | 4-core shielded signal cable, up to 5.5 mm thick, 3 m | 1 | 120 (est.) |
-| PETG filament, about 850 g | | 850 (est.) |
+| PETG filament, about 1.1 kg, so two 1 kg spools | | 1,100 (est.) |
 | Screws: M2.5 × 8 mm pan head (3), M2.5 × 8 mm countersunk (4), M2.5 × 10 mm pan head (8, for the corner stops) | | 50 (est.) |
 | Neutral-cure silicone, cable ties, heat-shrink | | 50 (est.) |
 
@@ -69,16 +69,19 @@ You also need a soldering iron, a multimeter and two wall screws.
 
 ## Printing
 
+> [!WARNING]
+> **Do not print or use a platform file from before 22:45 India time on 25 December 2026.** That platform measures 25.5 mm from top to bottom, and a stricter simulation found it too weak for a can that stands for years in a hot kitchen. The present one measures 34.5 mm. The feet, corner stops, case, lid and battery pack have not changed.
+
 **Measure first.** Print [`00_fit_gauge_print_first.stl`](hardware/stl/00_fit_gauge_print_first.stl): a load cell should drop into the square, and the button's thread into the round hole. Then measure your can. We took 274 mm across for a 20 litre can, which is a guess: the sellers' pages we saw do not state it.
 
 | File | Copies | Settings |
 |---|---|---|
-| `platform` | 1 | 5 walls, **100% infill**. It fills a 256 mm bed and uses about 700 g, so print it overnight |
+| `platform` | 1 | 5 walls, **100% infill**. It fills a 256 mm bed and uses about 960 g, so start with a full 1 kg spool and expect a very long print |
 | `foot_print_4` | 4 | solid |
 | `corner_stop_print_4_optional` | 4 | solid. Only for a round can that stands on the platform itself |
 | `case`, `lid`, `pack_shell`, `pack_cover` | 1 each | 4 walls, 25 to 30% infill |
 
-PETG, 0.4 mm nozzle, 0.2 mm layers, no supports. Do not use PLA: it slowly gives way under a constant load. The STL files already lie the right way up, the platform with its top on the bed. The two 3MF files hold all parts on plates for a 256 mm bed.
+PETG, 0.4 mm nozzle, 0.2 mm layers, no supports. Do not use PLA or ASA for the platform: under a load that stays for years they keep less of their strength than PETG. The STL files already lie the right way up, the platform with its top on the bed. The two 3MF files hold all parts on plates for a 256 mm bed.
 
 If something differs, change `cell`, `cell_h` or `size` in [`platform.part.txt`](hardware/source/platform.part.txt), or `can_d` in [`stop.part.txt`](hardware/source/stop.part.txt). The source files are in the Partdown language of Claude's 3D Builds. For other CAD programs there is [a STEP file](hardware/water_can_scale.step).
 
@@ -112,6 +115,8 @@ Also as [a PDF](docs/wiring.pdf) for printing.
 - On some HX711 boards E− is not joined to GND. Check with a meter, and join them if needed.
 - Before you glue the magnetic contacts, check that plus meets plus and that the halves attract each other.
 - The BAT pads are under the XIAO. Solder them before the radio board covers them.
+- **Cut the XIAO's D0 pin before you join the two boards.** The radio board has its own button and a 10 kΩ resistor on D0. Cut that one pin flush with its black strip, so that it cannot enter the radio board, and solder the button's wire to D0 on the XIAO itself. D0 is the first pin on the left with the USB socket at the top.
+- **Check the cut** with a meter, with no battery and no USB connected: there must not be about 10 kΩ between D0 and 3V3. The program turns on the XIAO's own pull-up for the button.
 
 ## Loading the firmware
 
@@ -125,7 +130,7 @@ The program loads from the Arduino IDE over USB-C, with the lid off. **Fit the a
 ## Assembly
 
 1. Test the electronics on the table first.
-2. Turn the platform over. Lead each load cell's three wires through the windows in the ribs to the middle, then set the cell into its pocket with its bump facing you. Its rim rests on the raised frame, and its middle must stay free to bend. Hold it with a dab of neutral-cure silicone at the corners.
+2. Turn the platform over. Lead each load cell's three wires through the windows in the ribs to the middle, then set the cell into its pocket with its bump facing you. Put it in the middle of the pocket, which leaves about 1 mm all round. Its rim rests on the flat seat, and its middle must stay free to bend. Hold it with a dab of neutral-cure silicone at the corners.
 3. Stick a foot to each bump with a drop of silicone. The foot must not touch the walls of the pocket.
 4. Lead the cable in through the window in the edge. Join the wires in the middle and cover every joint with heat-shrink. Pull a cable tie tight around the cable, just inside the first rib, so that a tug does not reach the joints. Fix the wires with dabs of silicone so that nothing hangs down to the floor.
 5. For a round can, screw the four corner stops on with the M2.5 × 10 screws.
@@ -182,8 +187,8 @@ Our estimate is **a year or more, and about two years at best** from one charge,
 
 ## Limits and cautions
 
-- **Strength.** By simulation, the solid PETG platform carries 30 kg for months with a factor of about 3, and a 21 kg can that lands off centre with a factor of about 2.7 at twice its weight. For a 90 kg person stepping on it the estimate is only about 1.7, and a poor print could break. **Do not stand on it.** Look at the plastic now and then, and replace it if you see a crack.
-- **It can tip.** Set the can down in the middle, not on an edge. By our calculation a full can on the platform tips at about 21 degrees, compared with about 31 on the floor. A tall dispenser tips much sooner. Use the platform on a firm, flat floor or a strong low table, against a wall, and out of reach of small children. A full can weighs more than 20 kg and can injure someone.
+- **Strength.** All of this is simulated, for a solid PETG platform at 40 °C, and nothing has been load tested. We aimed for a factor of at least 2. With 30 kg on it for 10 years the factor is about 2.4. A 21 kg can that lands off centre, counted at twice its weight, gives about 3.4. A 90 kg person stepping on it gives about 2.8, but a poor print could break at once, so **do not stand on it.** The figures for heat and years together are extrapolated by the simulation tool. After years the middle may sag by about 1.5 mm, and the ribs are 2.5 mm above the floor. Look at the plastic now and then, and replace it if you see a crack. Keep it away from a stove and out of the sun.
+- **It can tip.** Set the can down in the middle, not on an edge. By our calculation a full can on the platform tips at about 20 degrees, compared with about 31 on the floor. A tall dispenser tips much sooner. Use the platform on a firm, flat floor or a strong low table, against a wall, and out of reach of small children. A full can weighs more than 20 kg and can injure someone.
 - **Do not put it under a stand on legs** unless all the legs stand well inside the platform.
 - **Lift a full can with two people,** or with your knees bent.
 - **Accuracy.** Expect about 0.2 to 0.3 kg, which is a cup or two. These load cells drift with temperature and under a constant load. If an empty platform no longer reads close to 0, set the zero again.
