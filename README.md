@@ -31,7 +31,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery life](#battery-life) · [Limits and cautions](#limits-and-cautions) · [Other sizes](#other-sizes) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery life](#battery-life) · [Limits and cautions](#limits-and-cautions) · [Other sizes](#other-sizes) · [Packaging](#packaging) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -246,6 +246,12 @@ The same scale can weigh other things.
 - **Program:** change the settings and the five numbers below them in [`config.h`](firmware/water_can_scale/config.h). `container_math.h` and `load_cells.h` stay as they are.
 - **Load cells:** four 50 kg cells suit loads from about 5 to 30 kg. For a bowl or a jar, use cells for a smaller load, because an error of 0.2 kg would be too much.
 
+## Packaging
+
+![The open box from above, with the water can scale and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 405 x 400 x 90 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 **Untested so far:** everything on real hardware. Start with the load cells' size, the fit of the snap-out pack, the current while asleep, the radio range from a kitchen, and the drift over some weeks with a full can on it.
@@ -275,6 +281,7 @@ The same scale can weigh other things.
 | [`hardware`](hardware) | STL, 3MF, STEP and source files, and the circuit board in [`pcb`](hardware/pcb) |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
