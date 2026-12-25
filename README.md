@@ -5,7 +5,7 @@ Tells you when to order the next 20 litre can of drinking water. A flat platform
 ![A 20 litre can on the platform, with the wall unit beside it](docs/images/in_use.png)
 
 > [!IMPORTANT]
-> This is a proof of concept that a company can take and [make into a product](#to-make-this-a-product). The program compiles and its calculations are tested on a computer, and the platform's strength has been simulated. Nothing has been printed, wired or run on real boards yet. Have someone qualified check the design and the battery wiring before you use it.
+> This is a proof of concept that a company can take and [make into a product](#to-make-this-a-product). The program compiles and its calculations are tested on a computer, and the platform's strength has been simulated. Nothing has been printed, wired or run on real boards yet, and the circuit board has not been made. Have someone qualified check the design and the battery wiring before you use it.
 
 ## What it does
 
@@ -31,7 +31,7 @@ flowchart LR
 
 ## Contents
 
-[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery life](#battery-life) · [Limits and cautions](#limits-and-cautions) · [Other sizes](#other-sizes) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Circuit board](#circuit-board) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery life](#battery-life) · [Limits and cautions](#limits-and-cautions) · [Other sizes](#other-sizes) · [To make this a product](#to-make-this-a-product)
 
 ## How it fits together
 
@@ -63,16 +63,18 @@ About **₹2,620** for the electronics and the battery, plus about ₹1,200 for 
 | 4-core shielded signal cable, up to 5.5 mm thick, 3 m | 1 | 120 (est.) |
 | PETG filament, about 1.1 kg, so two 1 kg spools | | 1,100 (est.) |
 | Screws: M2.5 × 8 mm pan head (3), M2.5 × 8 mm countersunk (4), M2.5 × 10 mm pan head (8, for the corner stops) | | 50 (est.) |
+| Wall screws with plugs: 4 mm pan head (2), 3.5 mm countersunk (2) | | 20 (est.) |
+| Only for the [circuit board](#circuit-board): M2 × 5 mm screws (3). The board and its small parts are not in the total | | 10 (est.) |
 | Neutral-cure silicone, cable ties, heat-shrink | | 50 (est.) |
 
-You also need a soldering iron, a multimeter and two wall screws.
+You also need a soldering iron and a multimeter.
 
 ## Printing
 
 > [!WARNING]
 > **Do not print or use a platform file from before 22:45 India time on 25 December 2026.** That platform measures 25.5 mm from top to bottom, and a stricter simulation found it too weak for a can that stands for years in a hot kitchen. The present one measures 34.5 mm.
 >
-> **Print the battery pack and the case again too** if your files are from before 23:00 that evening. The pack's shell had no holes for the cover's screws, and its latch was too weak against a pull. In simulation at 40 °C, a 20 N pull on the pack now gives a factor of 2.4 or more at the latch, the cover and the tabs. The feet, corner stops and lid have not changed.
+> **Do not print or use a battery pack, pack cover, case or lid from before 23:45 that evening** either, and don't mix old and new ones. The pack's shell had no holes for the cover's screws, its latch was too weak against a pull, and the case could crack on two wall screws. It now has four, and posts for the circuit board. In simulation at 40 °C, a 20 N pull on the pack or the lid gives a factor of 2.1 or more. The feet and corner stops have not changed.
 
 **Measure first.** Print [`00_fit_gauge_print_first.stl`](hardware/stl/00_fit_gauge_print_first.stl): a load cell should drop into the square, and the button's thread into the round hole. Then measure your can. We took 274 mm across for a 20 litre can, which is a guess: the sellers' pages we saw do not state it.
 
@@ -120,6 +122,43 @@ Also as [a PDF](docs/wiring.pdf) for printing.
 - **Cut the XIAO's D0 pin before you join the two boards.** The radio board has its own button and a 10 kΩ resistor on D0. Cut that one pin flush with its black strip, so that it cannot enter the radio board, and solder the button's wire to D0 on the XIAO itself. D0 is the first pin on the left with the USB socket at the top.
 - **Check the cut** with a meter, with no battery and no USB connected: there must not be about 10 kΩ between D0 and 3V3. The program turns on the XIAO's own pull-up for the button.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring inside the case. The radio boards are the same bought ones, and the program does not change. The wiring above still works if you would rather build by hand. The radio boards are simplified in the pictures.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**What is different from the wiring above**
+
+- The HX711 chip is on the board, so you don't need the bought HX711 board. The board gives the load cells about 3.1 V.
+- D0 is not joined to the radio board, so **you don't cut the XIAO's D0 pin.** Never plug the radio board straight onto the XIAO here.
+- A transistor protects the XIAO if the battery is connected the wrong way round. Check with a meter all the same.
+- The four load cells are still joined to each other under the platform, as in the table above. The battery pack is the same too.
+
+| Plug | Pins |
+|---|---|
+| J1 BATTERY, JST PH 2-pin | + and − from the contacts in the case |
+| J2 LOAD CELLS, JST XH 5-pin | E−, A−, A+, E+ and SH, the cable's shield. Connect the shield at this end only |
+| J3 BUTTON, JST XH 2-pin | The push button, either way round |
+
+**Files,** in [`hardware/pcb`](hardware/pcb): the KiCad 9 project, a STEP model, and in [`fabrication`](hardware/pcb/fabrication) the Gerber files for the board maker, the parts list, the placement file, the [schematic](hardware/pcb/fabrication/water_can_scale_schematic.pdf) and the assembly drawing. `board.py` is the short description that the project was made from.
+
+**To order:** upload `water_can_scale_gerbers.zip`. Choose 2 layers, 1.6 mm and a lead-free finish. The shop part numbers in the parts list are empty, because we could not check them. Compare the SS8550's pins with its data sheet (1 base, 2 emitter, 3 collector here), and measure your radio kit first: the height of its sockets, 8.5 mm, is our estimate.
+
+**To build it**
+
+1. Solder the small parts, or have the board maker do it, then the three sockets.
+2. Solder a short stiff wire to each BAT pad under the XIAO, straight down. Put the XIAO on with the wires through the two inner holes, plus to plus. Solder its 14 pins and then the two wires. Cut everything under the board to 2 mm or less.
+3. Solder two rows of 7 pins for the radio board. Plug it on **face down, with its button at the end marked BUTTON.** The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB first, without the battery, and load the program. Then unplug USB, check the battery's polarity with a meter and plug it in.
+6. Screw the board onto the three posts in the case with M2 × 5 mm screws. **Longer ones go through the back of the case.** The wall screws go in before the board.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C, with the lid off. **Fit the antenna before you power the radio.**
@@ -139,9 +178,9 @@ The program loads from the Arduino IDE over USB-C, with the lid off. **Fit the a
 
 ![The wall unit with its lid off](docs/images/wall_unit_open.png)
 
-6. Put the HX711 board, the radio and the button into the case, and the antenna along the inside of the outer wall. Lead the cable in from below and tie it inside.
-7. Build the battery pack: cell, charger board and contacts in the shell, then the cover with three screws.
-8. Screw the case to the wall or to the side of a cupboard, through the two holes behind the pack, with the cable leaving downward. Choose a place above any splashes, not under a tap. Put the lid on, then snap in the pack.
+6. Build the battery pack: cell, charger board and contacts in the shell, then the cover with three screws.
+7. Screw the empty case to the wall or to the side of a cupboard with **all four screws**, and the cable's hole facing down: two 4 mm pan head screws behind the pack, and two 3.5 mm countersunk ones at the ends of the lower bay. Two screws alone are not enough. The push button hides one of them, so do this first. Choose a place above any splashes, not under a tap.
+8. Put in the push button. Then fit the circuit board on its three posts, or the hand-wired HX711 board and radio with double-sided foam tape. Lay the antenna along the inside of the outer wall. Lead the cable in from below and tie it inside. Put the lid on, then snap in the pack.
 
 **To take the pack out,** press the button at its end toward the pack and lift that end.
 
@@ -215,7 +254,7 @@ The same scale can weigh other things.
 
 - Mould the platform or make it from sheet metal. It is the largest and slowest part to print, and the weakest when printed badly.
 - Use load cells with a data sheet, and correct for temperature. Seal them and the joints against water.
-- Use one circuit board in place of the XIAO, the HX711 board and the charger board, and a rated connector in place of the magnetic contacts.
+- Go from the present carrier board to one board with its own certified radio module, processor and charger, and use a rated connector in place of the magnetic contacts.
 - Give each unit its own key at the factory. One shared `LINK_KEY` is only for a prototype.
 - Add an update over the radio, and a test jig that sets the zero and calibrates each unit.
 - Test with the cans, pumps and dispensers that people really have, for tipping, drops, spills and thousands of can changes.
@@ -233,7 +272,7 @@ The same scale can weigh other things.
 |---|---|
 | [`firmware/water_can_scale`](firmware/water_can_scale) | The program. `water_can_scale.ino`, `container_math.h` and `load_cells.h` are about the scale. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
-| [`hardware`](hardware) | STL, 3MF, STEP and source files |
+| [`hardware`](hardware) | STL, 3MF, STEP and source files, and the circuit board in [`pcb`](hardware/pcb) |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 
