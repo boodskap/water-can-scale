@@ -1,0 +1,93 @@
+{
+ "model": "model.json",
+ "out": "docs/images/wall_unit",
+ "looks": {
+  "scale.platform": "white",
+  "scale.stops": "blue",
+  "scale.feet": "teal",
+  "scale.cells": "steel",
+  "can": "water",
+  "scale.case": "white",
+  "scale.lid": "white",
+  "scale.pack": "blue",
+  "scale.cover": "teal",
+  "scale.cell": "lipo",
+  "scale.charger": "board",
+  "scale.converter": "board",
+  "scale.radio": "xiao_radio",
+  "scale.button": "red"
+ },
+ "exploded": {
+  "axis": "-y",
+  "view": [
+   0.8,
+   -1,
+   0.5
+  ],
+  "hide": [
+   "can",
+   "scale.platform",
+   "scale.stops",
+   "scale.cells",
+   "scale.feet"
+  ],
+  "rows": [
+   "scale.pack",
+   [
+    "scale.cell",
+    "scale.charger"
+   ],
+   "scale.cover",
+   "scale.lid",
+   [
+    "scale.radio",
+    "scale.converter"
+   ],
+   [
+    "scale.case",
+    "scale.button"
+   ]
+  ],
+  "labels": {
+   "scale.pack": [
+    "Pack shell",
+    "printed, with the latch"
+   ],
+   "scale.cell": [
+    "LiPo battery",
+    "1800 mAh, protected"
+   ],
+   "scale.charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "scale.cover": [
+    "Pack cover",
+    "printed, holds a contact",
+    "l"
+   ],
+   "scale.lid": [
+    "Lid",
+    "printed"
+   ],
+   "scale.radio": [
+    "XIAO + LoRa radio",
+    "nRF52840, Wio-SX1262",
+    "l"
+   ],
+   "scale.converter": [
+    "HX711 board",
+    "load cell amplifier"
+   ],
+   "scale.case": [
+    "Case",
+    "printed, goes on the wall"
+   ],
+   "scale.button": [
+    "Push button",
+    "PBS-110, 7 mm thread"
+   ]
+  },
+  "gap": 3
+ }
+}

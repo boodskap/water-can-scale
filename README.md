@@ -31,7 +31,21 @@ flowchart LR
 
 ## Contents
 
-[Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery life](#battery-life) · [Limits and cautions](#limits-and-cautions) · [Other sizes](#other-sizes) · [To make this a product](#to-make-this-a-product)
+[How it fits together](#how-it-fits-together) · [Parts and cost](#parts-and-cost) · [Printing](#printing) · [Wiring](#wiring) · [Loading the firmware](#loading-the-firmware) · [Assembly](#assembly) · [Setting it up](#setting-it-up) · [LoRaWAN](#using-a-lorawan-gateway) · [Battery life](#battery-life) · [Limits and cautions](#limits-and-cautions) · [Other sizes](#other-sizes) · [To make this a product](#to-make-this-a-product)
+
+## How it fits together
+
+![Cutaway of the scale in use: a 20 litre can on the platform, with the wall unit beside it](docs/images/cutaway.png)
+
+The wall unit is drawn without its lid here. The platform from below, taken apart:
+
+![Exploded view of the platform with every part named](docs/images/exploded.png)
+
+And the wall unit with its snap-out battery pack:
+
+![Exploded view of the wall unit with its parts named](docs/images/exploded_wall_unit.png)
+
+The pictures are drawn from the 3D model. Small details on the bought boards are simplified, and the cables, screws and magnetic contacts are left out.
 
 ## Parts and cost
 

@@ -1,0 +1,161 @@
+{
+ "model": "model.json",
+ "out": "docs/images",
+ "looks": {
+  "scale.platform": "white",
+  "scale.stops": "blue",
+  "scale.feet": "teal",
+  "scale.cells": "steel",
+  "can": "water",
+  "scale.case": "white",
+  "scale.lid": "white",
+  "scale.pack": "blue",
+  "scale.cover": "teal",
+  "scale.cell": "lipo",
+  "scale.charger": "board",
+  "scale.converter": "board",
+  "scale.radio": "xiao_radio",
+  "scale.button": "red"
+ },
+ "cutaway": {
+  "cut": [
+   "scale.platform",
+   "scale.stops",
+   "scale.feet",
+   "can",
+   "floor"
+  ],
+  "hide": [
+   "scale.lid",
+   "scale.cover",
+   "scale.cell",
+   "scale.charger"
+  ],
+  "plane": {
+   "axis": "y",
+   "at": -93,
+   "remove": "-"
+  },
+  "view": [
+   0.12,
+   -1,
+   0.16
+  ],
+  "scene": [
+   {
+    "name": "floor",
+    "box": [
+     460,
+     300,
+     8
+    ],
+    "at": [
+     40,
+     0,
+     -4
+    ],
+    "look": "floor"
+   },
+   {
+    "name": "wall",
+    "box": [
+     460,
+     8,
+     500
+    ],
+    "at": [
+     40,
+     154,
+     242
+    ],
+    "look": "wall"
+   }
+  ],
+  "labels": {
+   "can": [
+    "20 litre water can",
+    "stands in the middle",
+    "l"
+   ],
+   "scale.stops": [
+    "Corner stops",
+    "keep a round can in place",
+    "l"
+   ],
+   "scale.platform": [
+    "Platform",
+    "closed top sheds drips",
+    "l"
+   ],
+   "scale.cells": [
+    "Load cells",
+    "one under each corner",
+    "r"
+   ],
+   "scale.feet": [
+    "Feet",
+    "press on the load cells",
+    "r"
+   ],
+   "scale.pack": [
+    "Battery pack",
+    "snaps out to charge",
+    "r"
+   ],
+   "scale.button": [
+    "Push button",
+    "sets zero and calibrates",
+    "r"
+   ],
+   "scale.case": [
+    "Wall unit",
+    "amplifier and LoRa radio",
+    "r"
+   ]
+  }
+ },
+ "exploded": {
+  "hide": [
+   "can",
+   "scale.case",
+   "scale.lid",
+   "scale.pack",
+   "scale.cover",
+   "scale.cell",
+   "scale.charger",
+   "scale.radio",
+   "scale.converter",
+   "scale.button"
+  ],
+  "view": [
+   0.42,
+   -0.93,
+   -0.42
+  ],
+  "rows": [
+   "scale.stops",
+   "scale.platform",
+   "scale.cells",
+   "scale.feet"
+  ],
+  "labels": {
+   "scale.stops": [
+    "Corner stops",
+    "printed, 4, optional"
+   ],
+   "scale.platform": [
+    "Platform",
+    "printed, seen from below"
+   ],
+   "scale.cells": [
+    "Load cells",
+    "50 kg half-bridge, 4"
+   ],
+   "scale.feet": [
+    "Feet",
+    "printed, 4"
+   ]
+  },
+  "gap": 3
+ }
+}
