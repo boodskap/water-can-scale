@@ -70,7 +70,9 @@ You also need a soldering iron, a multimeter and two wall screws.
 ## Printing
 
 > [!WARNING]
-> **Do not print or use a platform file from before 22:45 India time on 25 December 2026.** That platform measures 25.5 mm from top to bottom, and a stricter simulation found it too weak for a can that stands for years in a hot kitchen. The present one measures 34.5 mm. The feet, corner stops, case, lid and battery pack have not changed.
+> **Do not print or use a platform file from before 22:45 India time on 25 December 2026.** That platform measures 25.5 mm from top to bottom, and a stricter simulation found it too weak for a can that stands for years in a hot kitchen. The present one measures 34.5 mm.
+>
+> **Print the battery pack and the case again too** if your files are from before 23:00 that evening. The pack's shell had no holes for the cover's screws, and its latch was too weak against a pull. In simulation at 40 °C, a 20 N pull on the pack now gives a factor of 2.4 or more at the latch, the cover and the tabs. The feet, corner stops and lid have not changed.
 
 **Measure first.** Print [`00_fit_gauge_print_first.stl`](hardware/stl/00_fit_gauge_print_first.stl): a load cell should drop into the square, and the button's thread into the round hole. Then measure your can. We took 274 mm across for a 20 litre can, which is a guess: the sellers' pages we saw do not state it.
 
