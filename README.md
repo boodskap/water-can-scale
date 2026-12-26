@@ -4,6 +4,10 @@ Tells you when to order the next 20 litre can of drinking water. A flat platform
 
 ![A 20 litre can on the platform, with the wall unit beside it](docs/images/in_use.png)
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept that a company can take and [make into a product](#to-make-this-a-product). The program compiles and its calculations are tested on a computer, and the platform's strength has been simulated. Nothing has been printed, wired or run on real boards yet, and the circuit board has not been made. Have someone qualified check the design and the battery wiring before you use it.
 
@@ -126,9 +130,7 @@ Also as [a PDF](docs/wiring.pdf) for printing.
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#water-can-scale).
 
 The board replaces the wiring inside the case. The radio boards are the same bought ones, and the program does not change. The wiring above still works if you would rather build by hand. The radio boards are simplified in the pictures.
 
