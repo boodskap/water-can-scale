@@ -8,8 +8,8 @@ Tells you when to order the next 20 litre can of drinking water. A flat platform
 
 ![The board with the radio boards on it](docs/images/pcb_assembled.png)
 
-> [!IMPORTANT]
-> This is a proof of concept that a company can take and [make into a product](#to-make-this-a-product). The program compiles and its calculations are tested on a computer, and the platform's strength has been simulated. Nothing has been printed, wired or run on real boards yet, and the circuit board has not been made. Have someone qualified check the design and the battery wiring before you use it.
+> [!NOTE]
+> This is an open-source prototype, shared for you to build, learn from and improve. The programs are tested on a computer, and trying them on real boards is the next step. Please review the design for your own needs and use it at your own discretion. If you build one, we'd love to hear how it goes. Companies are welcome to take it further: see [To make this a product](#to-make-this-a-product).
 
 ## What it does
 
